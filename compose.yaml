@@ -1,0 +1,16 @@
+# Local development services. Started automatically by spring-boot-docker-compose on bootRun
+# when Docker is available. Credentials are for local development only.
+services:
+  postgres:
+    image: 'postgres:17-alpine'
+    environment:
+      - 'POSTGRES_DB=climb_training'
+      - 'POSTGRES_USER=climb'
+      - 'POSTGRES_PASSWORD=climb'
+    ports:
+      - '5432:5432'
+  mailpit:
+    image: 'axllent/mailpit:latest'
+    ports:
+      - '1025:1025' # SMTP
+      - '8025:8025' # Web UI
