@@ -1,12 +1,11 @@
 package com.climbtraining.mail;
 
-import java.util.Map;
-
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+
+import java.util.Map;
 
 @Component
 @ConditionalOnProperty(
@@ -18,12 +17,9 @@ class ResendEmailSender implements EmailSender {
     private final RestClient restClient;
     private final MailProperties properties;
 
-    ResendEmailSender(
-            RestClient.Builder builder,
-            MailProperties properties
-    ) {
+    ResendEmailSender(MailProperties properties) {
         this.properties = properties;
-        this.restClient = builder
+        this.restClient = RestClient.builder()
                 .baseUrl("https://api.resend.com")
                 .defaultHeader(
                         "Authorization",
