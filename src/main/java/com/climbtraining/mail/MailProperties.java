@@ -8,7 +8,9 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  */
 @ConfigurationProperties("app.mail")
 public record MailProperties(@DefaultValue("logging") String provider,
-		@DefaultValue("no-reply@climbtraining.local") String from,
-		@DefaultValue("http://localhost:8080") String linkBaseUrl, @DefaultValue("3") int maxAttempts) {
+                             @DefaultValue("no-reply@climbtraining.local") String from,
+                             @DefaultValue("http://localhost:8080") String linkBaseUrl,
+                             @DefaultValue("3") int maxAttempts,
+							 @DefaultValue("") String resendApiKey) {
 
 }
